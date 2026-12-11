@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boxing Live Stream</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#08090d;color:#fff;font-family:Arial,Helvetica,sans-serif}.wrap{width:min(1100px,94%);margin:32px auto}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #292b35}.brand{font-size:clamp(22px,4vw,32px);font-weight:900;font-style:italic}.brand span{color:#f21b25}.live{background:#e3131d;padding:10px 16px;border-radius:8px;font-weight:800}.player{position:relative;margin-top:22px;overflow:hidden;border:1px solid #30313b;border-radius:14px;background:#000;aspect-ratio:16/9}.poster{width:100%;height:100%;object-fit:cover;display:block}.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(66px,10vw,104px);height:clamp(66px,10vw,104px);border:3px solid #ff2630;border-radius:50%;background:#090909d9;color:#fff;font-size:clamp(30px,5vw,48px);cursor:pointer;box-shadow:0 0 25px #f00a;display:grid;place-items:center;padding-left:6px}.play:hover{background:#e3131d}.bar{position:absolute;bottom:0;left:0;right:0;padding:13px 16px;background:linear-gradient(transparent,#000d);display:flex;align-items:center;gap:12px;font-size:14px}.dot{width:9px;height:9px;background:#f21b25;border-radius:50%;display:inline-block}.info{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 4px}.info h1{margin:0 0 8px;font-size:clamp(22px,4vw,34px)}.info p{margin:0;color:#b8bac4}.watch{border:0;border-radius:9px;padding:14px 22px;background:#e3131d;color:white;font-size:16px;font-weight:800;cursor:pointer}.note{color:#9295a1;font-size:13px;line-height:1.5;margin:4px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div class="brand">🥊 BOXING <span>LIVE</span></div><div class="live">● LIVE EVENT</div></header>
+  <section class="player" aria-label="Boxing stream preview">
+    <img class="poster" src="https://i.ytimg.com/vi/AVrkS50-_u4/maxresdefault.jpg" alt="Boxing match promotional poster">
+    <button class="play" id="playButton" aria-label="Play stream">▶</button>
+    <div class="bar"><span><i class="dot"></i> LIVE</span><span>Stream preview</span></div>
+  </section>
+  <section class="info">
+    <div><h1>FURY vs JOSHUA</h1><p>World Heavyweight Boxing • Live event</p></div>
+    <button class="watch" id="watchButton">▶ Watch Live Now</button>
+  </section>
+  <p class="note">To show a real broadcast, add your authorized stream URL in the video element described in the code comments. This poster and play button are only a visual preview.</p>
+</main>
+<script>
+// Add your authorized stream URL below, for example an MP4/HLS URL.
+// For HLS (.m3u8), use a compatible player/library or a supported streaming platform embed.
+const STREAM_URL = "";
+function startStream(){
+  if(!STREAM_URL){
+    alert("Add your authorized video stream URL to STREAM_URL in the HTML code first.");
+    return;
+  }
+  const player=document.querySelector('.player');
+  const video=document.createElement('video');
+  video.src=STREAM_URL;
+  video.controls=true;
+  video.autoplay=true;
+  video.playsInline=true;
+  video.style.cssText='width:100%;height:100%;object-fit:contain;background:#000';
+  player.replaceChildren(video);
+  video.play().catch(()=>{video.controls=true;});
+}
+document.getElementById('playButton').addEventListener('click',startStream);
+document.getElementById('watchButton').addEventListener('click',startStream);
+</script>
+</body>
+</html>
